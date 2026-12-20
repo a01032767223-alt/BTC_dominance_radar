@@ -6,6 +6,12 @@
 <title>비트코인 도미넌스 레이더</title>
 <meta name="claude:search" content="비트코인 가격과 비트코인 도미넌스(시장 점유율)를 2013년부터 한 차트에 겹쳐 보여 주는 앱입니다. 기간을 골라 확대하고, 가격 변동성과 도미넌스 흔들림을 나란히 비교하며, 상승·하락과 도미넌스 오르내림으로 나눈 네 가지 국면 통계와 사이클별 고점·저점 때의 도미넌스를 한 표로 보고, ETH/BTC 비율·알트 시가총액·공포·탐욕 지수·알트시즌 지수를 켜고 끄며 겹쳐 보고, 여러 지표를 묶은 종합 신호 단계를 확인합니다. 그래프는 손가락으로 확대·축소하고 좌우로 옮길 수 있습니다. 회색 패널과 검정 글씨, 비트코인 주황 선의 관제실 같은 대시보드입니다.">
 <meta name="theme-color" content="#16191c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="도미넌스 레이더">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -59,17 +65,17 @@ header p{margin:0;color:#b4bec7;font-size:16px}
 .ranges{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
 .cv{position:relative;height:min(62vh,520px);overflow:hidden}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:40px;padding:0 12px;font-size:15px;display:inline-flex;align-items:center;gap:6px}.chip i{width:14px;height:14px;border-radius:3px;display:inline-block}.chip[aria-pressed=false]{opacity:.5}.chip[aria-pressed=false] i{background:transparent!important;border:2px solid var(--mute)}
-.zb{display:flex;gap:8px;margin:0 0 8px;flex-wrap:wrap}.zb button{flex:1;min-width:90px}
+.zb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 8px}.zb button{font-size:15px;padding:0 2px;min-height:44px;grid-column:span 2;white-space:nowrap}.zb .s1{grid-column:span 1}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:15px;color:var(--mute);margin-top:10px}
 .legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 </style>
 <section>
 <h2>가격과 도미넌스, 한 차트로</h2>
-<p class="sub">왼쪽 축은 비트코인 가격(로그 눈금: 10배마다 같은 간격), 오른쪽 축은 도미넌스(%)입니다. 세로 점선은 반감기(채굴 보상이 절반으로 줄어드는 시점)입니다. 차트를 누르면 그 시점 값이 나옵니다. 두 손가락으로 벌리면 확대, 좌우로 밀면 이동하며, 아래 버튼으로도 조절할 수 있습니다. 빨간 ▲는 가격 고점, 파란 ▼는 저점이고 붙은 숫자는 그날의 도미넌스입니다.</p>
+<p class="sub">왼쪽 축은 비트코인 가격(로그 눈금: 10배마다 같은 간격), 오른쪽 축은 도미넌스(%)입니다. 세로 점선은 반감기(채굴 보상이 절반으로 줄어드는 시점)입니다. 차트를 누르면 그 시점 값이 나옵니다. 두 손가락으로 벌리면 가로·세로가 함께 확대되고, 좌우로 밀면 기간이 이동합니다. 버튼으로 가로(기간)와 세로(가격·비율 간격)를 따로 늘리고 줄일 수 있고, ▲▼로 위아래로 옮깁니다. 아무 곳이나 누르면 점선과 함께 그 지점의 날짜와 값이 축에 표시됩니다. 빨간 ▲는 가격 고점, 파란 ▼는 저점이고 붙은 숫자는 그날의 도미넌스입니다.</p>
 <div class="ranges" id="ranges">
 <button data-r="all" aria-pressed="true">전체</button><button data-r="2017">2017~</button><button data-r="2020">2020~</button><button data-r="3y">최근 3년</button><button data-r="1y">최근 1년</button>
 </div>
-<div class="zb"><button data-z="main" data-a="in" aria-label="확대">＋ 확대</button><button data-z="main" data-a="out" aria-label="축소">－ 축소</button><button data-z="main" data-a="reset">원래대로</button></div><div class="cv"><canvas id="main"></canvas></div>
+<div class="zb"><button data-z="main" data-a="xin">↔ 가로 늘리기</button><button data-z="main" data-a="xout">↔ 가로 줄이기</button><button data-z="main" data-a="reset" >원래대로</button><button data-z="main" data-a="yin">↕ 세로 늘리기</button><button data-z="main" data-a="yout">↕ 세로 줄이기</button><button data-z="main" data-a="up" aria-label="위로 이동" class="s1">▲</button><button data-z="main" data-a="down" aria-label="아래로 이동" class="s1">▼</button></div><div class="cv"><canvas id="main"></canvas></div>
 <div class="sub" style="margin:12px 0 6px">겹쳐 볼 지표 (눌러서 켜고 끄기)</div><div class="chips" id="chips"></div><p class="sub" style="margin-top:8px;font-size:14px">추가 지표는 겹쳐 볼 때 모양만 비교하도록 눈금을 숨겼습니다. 차트를 누르면 켜 둔 지표의 값이 모두 나옵니다. 빨간 음영은 변동성 상위 20% 구간입니다.</p>
 </section>
 
@@ -81,6 +87,14 @@ header p{margin:0;color:#b4bec7;font-size:16px}
 .chk{list-style:none;margin:12px 0 0;padding:0;font-size:16px}
 .chk li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
 .chk li span:last-child{font-weight:700;white-space:nowrap}
+.chk li small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.now-st .tip{font-weight:700;background:light-dark(#eef1f3,#2b3137);padding:8px 10px;border-radius:4px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.cr.cur{background:light-dark(#fde8e6,#3a1d1b);padding:8px}
+.cn b{font-size:16px}.cn small{display:block;color:var(--mute);font-size:13px}
+.cb{display:flex;height:30px;border-radius:4px;overflow:hidden;background:var(--line)}
+.cb i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.cb .u{background:var(--red)}.cb .d{background:var(--blue)}
 .hist .r{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:15px;padding:6px 0}
 .hist .r.cur{font-weight:700}
 .hist .bx{height:14px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}
@@ -89,11 +103,15 @@ header p{margin:0;color:#b4bec7;font-size:16px}
 </style>
 <section>
 <h2>지금 어느 단계인가 — 종합 신호</h2>
-<p class="sub">도미넌스·ETH/BTC·알트 시총·공포·탐욕·알트시즌 지수를 묶어 가장 최근 구간(약 30일)을 6단계 중 하나로 판정합니다. 오른쪽은 2018년 이후 같은 단계가 나온 뒤 약 90일 동안 비트코인 수익률의 중간값(크게 튄 몇 번에 휘둘리지 않도록 줄 세웠을 때 가운데 값)과 오른 비율입니다.</p>
+<p class="sub">도미넌스·ETH/BTC·알트 시총·공포·탐욕·알트시즌 지수를 묶어 가장 최근 구간(약 30일)을 6단계 중 하나로 판정합니다. 오른쪽 그래프는 과거에 같은 단계가 나왔을 때 그 뒤 90일 동안 비트코인이 실제로 어떻게 움직였는지 보여 줍니다.</p>
 <div class="sig">
 <div><div class="now-st" id="stNow"></div><ul class="chk" id="stChk"></ul></div>
-<div class="hist"><div class="sub" style="margin:0 0 4px">단계별 이후 약 90일 비트코인 수익률 중간값 (가운데 선=0)</div><div id="stHist"></div></div>
+<div class="hist"><div class="sub" style="margin:0 0 6px"><b style="color:var(--ink)">과거에 같은 신호가 나온 뒤 비트코인은?</b><br>가는 선 하나가 과거 한 번입니다(빨강=90일 뒤 올랐음, 파랑=내렸음). 검정 굵은 선은 가운데 값, 주황 점이 이번입니다. 시작 가격을 '시작'(0%)으로 맞췄습니다.</div>
+<div class="zb"><button data-z="cPath" data-a="xin">↔ 가로 늘리기</button><button data-z="cPath" data-a="xout">↔ 가로 줄이기</button><button data-z="cPath" data-a="reset" >원래대로</button><button data-z="cPath" data-a="yin">↕ 세로 늘리기</button><button data-z="cPath" data-a="yout">↕ 세로 줄이기</button><button data-z="cPath" data-a="up" aria-label="위로 이동" class="s1">▲</button><button data-z="cPath" data-a="down" aria-label="아래로 이동" class="s1">▼</button></div>
+<div class="cv" style="height:min(46vh,360px)"><canvas id="cPath"></canvas></div><p class="sub" id="pathSum" style="margin-top:8px;color:var(--ink)"></p></div>
 </div>
+<h3 style="font-size:19px;margin:18px 0 4px">단계별로, 그 뒤 90일 동안 오른 횟수와 내린 횟수 (2018년 이후)</h3>
+<div id="stCnt"></div>
 <p class="sub" style="margin-top:12px">규칙에 따른 기계적 판정이고 과거 평균일 뿐, 앞으로도 같다는 보장은 없습니다. 매수·매도 결정은 기존 5단계 분할매수 원칙과 함께 보세요.</p>
 </section>
 
@@ -128,17 +146,17 @@ header p{margin:0;color:#b4bec7;font-size:16px}
 <h3>ETH/BTC 비율 <small class="sub">(이더리움 1개 = 비트코인 몇 개)</small></h3>
 <p class="sub">보라 선이 ETH/BTC, 점선이 비트코인 도미넌스입니다. 둘은 대체로 반대로 움직여, ETH/BTC가 오르기 시작하면 알트 순환의 초기 신호로 봅니다.</p>
 <div class="stat" id="sEB"></div>
-<div class="zb"><button data-z="cEB" data-a="in" aria-label="확대">＋ 확대</button><button data-z="cEB" data-a="out" aria-label="축소">－ 축소</button><button data-z="cEB" data-a="reset">원래대로</button></div>
+<div class="zb"><button data-z="cEB" data-a="xin">↔ 가로 늘리기</button><button data-z="cEB" data-a="xout">↔ 가로 줄이기</button><button data-z="cEB" data-a="reset" >원래대로</button><button data-z="cEB" data-a="yin">↕ 세로 늘리기</button><button data-z="cEB" data-a="yout">↕ 세로 줄이기</button><button data-z="cEB" data-a="up" aria-label="위로 이동" class="s1">▲</button><button data-z="cEB" data-a="down" aria-label="아래로 이동" class="s1">▼</button></div>
 <div class="cv" style="height:min(44vh,360px)"><canvas id="cEB"></canvas></div>
 <h3>알트 시가총액 <small class="sub">(TOTAL2·TOTAL3)</small></h3>
 <p class="sub">TOTAL2(실선)는 비트코인을 뺀 전체 코인 시가총액, TOTAL3(점선)는 비트코인과 이더리움을 뺀 시가총액입니다(2020년 10월부터). 도미넌스가 내릴 때 이 값이 오르면 알트 강세, 같이 내리면 동반 하락입니다.</p>
 <div class="stat" id="sT"></div>
-<div class="zb"><button data-z="cT" data-a="in" aria-label="확대">＋ 확대</button><button data-z="cT" data-a="out" aria-label="축소">－ 축소</button><button data-z="cT" data-a="reset">원래대로</button></div>
+<div class="zb"><button data-z="cT" data-a="xin">↔ 가로 늘리기</button><button data-z="cT" data-a="xout">↔ 가로 줄이기</button><button data-z="cT" data-a="reset" >원래대로</button><button data-z="cT" data-a="yin">↕ 세로 늘리기</button><button data-z="cT" data-a="yout">↕ 세로 줄이기</button><button data-z="cT" data-a="up" aria-label="위로 이동" class="s1">▲</button><button data-z="cT" data-a="down" aria-label="아래로 이동" class="s1">▼</button></div>
 <div class="cv" style="height:min(44vh,360px)"><canvas id="cT"></canvas></div>
 <h3>공포·탐욕 지수와 알트시즌 지수</h3>
 <p class="sub">막대는 공포·탐욕 지수(매월 1일·15일 값, 파랑 24 이하 공포, 빨강 75 이상 탐욕), 분홍 선은 알트시즌 지수(상위 코인 중 비트코인보다 많이 오른 비율 점수, 75 이상이면 알트시즌, 25 이하면 비트코인 시즌, 2024년 3월부터)입니다.</p>
 <div class="stat" id="sFG"></div>
-<div class="zb"><button data-z="cFG" data-a="in" aria-label="확대">＋ 확대</button><button data-z="cFG" data-a="out" aria-label="축소">－ 축소</button><button data-z="cFG" data-a="reset">원래대로</button></div>
+<div class="zb"><button data-z="cFG" data-a="xin">↔ 가로 늘리기</button><button data-z="cFG" data-a="xout">↔ 가로 줄이기</button><button data-z="cFG" data-a="reset" >원래대로</button><button data-z="cFG" data-a="yin">↕ 세로 늘리기</button><button data-z="cFG" data-a="yout">↕ 세로 줄이기</button><button data-z="cFG" data-a="up" aria-label="위로 이동" class="s1">▲</button><button data-z="cFG" data-a="down" aria-label="아래로 이동" class="s1">▼</button></div>
 <div class="cv" style="height:min(44vh,360px)"><canvas id="cFG"></canvas></div>
 </section>
 
@@ -163,7 +181,7 @@ header p{margin:0;color:#b4bec7;font-size:16px}
 <section>
 <h2>변동성과 도미넌스 흔들림</h2>
 <p class="sub">주황 선은 비트코인 실현 변동성(최근 6구간, 약 반년 동안 가격이 오르내린 폭을 1년 기준으로 환산), 검은 막대는 같은 기간 도미넌스가 한 구간(약 30일)에 평균 몇 %p 움직였는지입니다. 둘이 같이 솟는 곳이 많습니다.</p>
-<div class="zb"><button data-z="vol" data-a="in" aria-label="확대">＋ 확대</button><button data-z="vol" data-a="out" aria-label="축소">－ 축소</button><button data-z="vol" data-a="reset">원래대로</button></div><div class="cv" style="height:min(48vh,400px)"><canvas id="vol"></canvas></div>
+<div class="zb"><button data-z="vol" data-a="xin">↔ 가로 늘리기</button><button data-z="vol" data-a="xout">↔ 가로 줄이기</button><button data-z="vol" data-a="reset" >원래대로</button><button data-z="vol" data-a="yin">↕ 세로 늘리기</button><button data-z="vol" data-a="yout">↕ 세로 줄이기</button><button data-z="vol" data-a="up" aria-label="위로 이동" class="s1">▲</button><button data-z="vol" data-a="down" aria-label="아래로 이동" class="s1">▼</button></div><div class="cv" style="height:min(48vh,400px)"><canvas id="vol"></canvas></div>
 </section>
 
 <style>
@@ -185,7 +203,7 @@ header p{margin:0;color:#b4bec7;font-size:16px}
 <section>
 <h2>관계는 사이클마다 뒤바뀐다</h2>
 <p class="sub">12구간(약 1년) 이동 상관계수(두 값이 같은 방향으로 움직이는 정도, +1이면 완전히 같이, −1이면 완전히 반대로)입니다. 0보다 위면 "도미넌스가 오를 때 비트코인도 올랐다", 아래면 "도미넌스가 오를 때 비트코인은 떨어졌다(알트가 더 떨어져 피난처 역할)"는 뜻입니다.</p>
-<div class="zb"><button data-z="corr" data-a="in" aria-label="확대">＋ 확대</button><button data-z="corr" data-a="out" aria-label="축소">－ 축소</button><button data-z="corr" data-a="reset">원래대로</button></div><div class="cv" style="height:min(40vh,320px)"><canvas id="corr"></canvas></div>
+<div class="zb"><button data-z="corr" data-a="xin">↔ 가로 늘리기</button><button data-z="corr" data-a="xout">↔ 가로 줄이기</button><button data-z="corr" data-a="reset" >원래대로</button><button data-z="corr" data-a="yin">↕ 세로 늘리기</button><button data-z="corr" data-a="yout">↕ 세로 줄이기</button><button data-z="corr" data-a="up" aria-label="위로 이동" class="s1">▲</button><button data-z="corr" data-a="down" aria-label="아래로 이동" class="s1">▼</button></div><div class="cv" style="height:min(40vh,320px)"><canvas id="corr"></canvas></div>
 </section>
 
 
@@ -927,12 +945,12 @@ function tipLines(c){
 }
 // ---- 종합 신호: 30일 구간마다 단계 판정
 const STG=[
- {k:'fear',n:'공포 바닥권',c:'#1554d1',d:'공포·탐욕 20 이하에서 가격이 하락 중. 과거엔 공포가 극에 달한 뒤 반등한 경우가 많았지만, 하락이 더 이어진 때도 있습니다.'},
- {k:'hot',n:'과열 경계',c:'#e8251a',d:'공포·탐욕 75 이상에 도미넌스가 내리거나 알트시즌 지수가 75 이상. 고점 부근에서 자주 나타난 조합입니다.'},
- {k:'rot',n:'알트 순환 시작',c:'#6b5bd6',d:'도미넌스가 1%p 넘게 내리고 ETH/BTC가 5% 넘게 오르며 알트 시총도 증가. 돈이 비트코인에서 이더리움·알트로 옮겨 가는 모습입니다.'},
- {k:'btc',n:'비트코인 쏠림',c:'#f39014',d:'도미넌스가 1%p 넘게 오르고 ETH/BTC는 하락. 비트코인만 상대적으로 강한 구간입니다.'},
- {k:'down',n:'동반 하락',c:'#4a535c',d:'비트코인 가격과 알트 시총이 함께 하락. 시장 전체에서 돈이 빠져나가는 구간입니다.'},
- {k:'calm',n:'중립·관망',c:'#9aa5ae',d:'뚜렷한 쏠림이나 극단 심리가 없는 구간입니다.'}];
+ {k:'fear',n:'공포 바닥권',c:'#1554d1',e:'모두 겁먹고 가격도 내려가는 중',d:'시장 사람들이 크게 겁을 먹었고(공포·탐욕 지수 20 이하) 가격도 계속 내려가고 있는 상태입니다. 흔히 "바닥이 가깝다"고 말하는 때지만, 과거에는 여기서 더 떨어진 적도 많았습니다.',how:'이럴 때는 → 한꺼번에 사지 말고, 정해 둔 분할매수 단계에 맞춰 조금씩 나눠 사는 때로 봅니다.'},
+ {k:'hot',n:'과열 경계',c:'#e8251a',e:'모두 들떠 있고 알트코인까지 들썩임',d:'사람들이 너무 들떠 있고(탐욕 75 이상) 알트코인으로 돈이 몰리는 중입니다. 과거 꼭대기 근처에서 자주 나온 모습입니다.',how:'이럴 때는 → 따라 사기보다 일부 이익을 챙길지 살펴보는 때로 봅니다.'},
+ {k:'rot',n:'알트 순환 시작',c:'#6b5bd6',e:'비트코인 → 이더리움·알트로 돈 이동',d:'비트코인 비중이 줄고 이더리움이 비트코인보다 강해지며 알트코인 전체가 커지는 중입니다. 돈이 비트코인에서 다른 코인으로 옮겨 가기 시작한 모습입니다.',how:'이럴 때는 → 알트코인 흐름을 눈여겨보되, 짧게 끝난 적도 많아 쫓아가지는 않습니다.'},
+ {k:'btc',n:'비트코인 쏠림',c:'#f39014',e:'알트코인보다 비트코인에 돈이 몰림',d:'비트코인 비중이 늘고 이더리움은 비트코인보다 약한 상태입니다. 돈이 비트코인으로만 모이는 중입니다.',how:'이럴 때는 → 알트코인보다 비트코인 중심으로 보는 때입니다.'},
+ {k:'down',n:'동반 하락',c:'#4a535c',e:'비트코인·알트코인이 함께 내림',d:'비트코인과 알트코인이 함께 내려가며 시장 전체에서 돈이 빠져나가는 중입니다.',how:'이럴 때는 → 서두르지 말고 공포가 더 깊어지는지 지켜봅니다.'},
+ {k:'calm',n:'중립·관망',c:'#9aa5ae',e:'특별한 쏠림이 없는 보통 상태',d:'어느 한쪽으로 크게 쏠리지 않은 평범한 상태입니다.',how:'이럴 때는 → 원래 세운 계획대로 갑니다.'}];
 function stageAt(i){
  const p=pts[i],q=pts[i-1];if(!q)return null;
  const fg=at(FG,p.t,16);if(fg==null)return null;
@@ -941,6 +959,46 @@ function stageAt(i){
  const k=x.fg<=20&&x.pr<0?'fear':x.fg>=75&&(x.dd<0||(x.as??0)>=75)?'hot':x.dd<=-1&&x.eb>=5&&x.t2>0?'rot':x.dd>=1&&x.eb<0?'btc':x.pr<0&&x.t2<0?'down':'calm';
  return{k,x};
 }
+
+// ---- 십자선(좌표) 표시와 정보창 위치
+const crossPlugin={id:'cross',
+ afterEvent(c,args){const e=args.event,a=c.chartArea;if(!a)return;
+  if(e.type==='mouseout'){c.$cross=null;args.changed=true;return}
+  if(['mousemove','touchstart','touchmove','click'].includes(e.type)){c.$cross=(e.x>=a.left&&e.x<=a.right&&e.y>=a.top&&e.y<=a.bottom)?{x:e.x,y:e.y}:null;args.changed=true}},
+ afterDraw(c){const p=c.$cross;if(!p)return;const g=c.ctx,a=c.chartArea,ink=css('--ink'),bg=css('--panel');
+  g.save();g.strokeStyle=alpha(ink,.75);g.lineWidth=1;g.setLineDash([4,4]);
+  g.beginPath();g.moveTo(p.x,a.top);g.lineTo(p.x,a.bottom);g.moveTo(a.left,p.y);g.lineTo(a.right,p.y);g.stroke();g.setLineDash([]);
+  g.font='700 13px "Inter Tight","Noto Sans KR",sans-serif';g.textBaseline='middle';
+  const box=(t,x,y,al)=>{const w=g.measureText(t).width+10,h=20;let bx=al==='center'?x-w/2:al==='right'?x-w:x;bx=Math.max(1,Math.min(bx,c.width-w-1));g.fillStyle=ink;g.fillRect(bx,y-h/2,w,h);g.fillStyle=bg;g.textAlign='left';g.fillText(t,bx+5,y+1)};
+  const F=c.$fmt||{},xs=c.scales.x,xf=F.x;if(xf)box(xf(xs.getValueForPixel(p.x)),p.x,a.bottom+11,'center');
+  for(const id in c.scales){if(id==='x')continue;const s=c.scales[id],f=F[id];if(!f||!(s.width>0))continue;
+   const v=s.getValueForPixel(p.y);const right=s.position==='right';box(f(v),right?s.left+2:s.right-2,p.y,right?'left':'right')}
+  g.restore()}};
+const niceLog=v=>{if(!(v>0))return false;const m=v/10**Math.floor(Math.log10(v)+1e-9);return[1,2,5].some(n=>Math.abs(m-n)<1e-6)};
+const kfmt=v=>v>=1e6?(+(v/1e6).toFixed(1))+'M':v>=1000?(+(v/1000).toFixed(1))+'K':String(+v.toFixed(2));
+const dFmt=v=>{const d=new Date(v);return d.getUTCFullYear()+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCDate()).padStart(2,'0')};
+function tipAway(items,pos){const c=this.chart,a=c.chartArea;if(!pos||!a)return false;const R=pos.x<(a.left+a.right)/2,B=pos.y<(a.top+a.bottom)/2;
+ return{x:R?a.right-4:a.left+4,y:B?a.bottom-4:a.top+4,xAlign:R?'right':'left',yAlign:B?'bottom':'top'}}
+function takeFmt(cfg){const F={};for(const k in cfg.options.scales){const s=cfg.options.scales[k];if(s.crossFmt){F[k]=s.crossFmt;delete s.crossFmt}}return F}
+if(window.Chart){Chart.register(crossPlugin);Chart.Tooltip.positioners.away=tipAway}
+const TIP={position:'away',caretSize:0,backgroundColor:'rgba(11,13,15,.86)',titleFont:{size:15},bodyFont:{size:15},padding:10,cornerRadius:4};
+
+// ---- 종합 신호: 과거 같은 신호 뒤 가격 흐름 차트
+let SIG=null;
+function drawPath(){
+ if(!SIG)return;const ink=css('--ink'),red=css('--red'),blue=css('--blue'),btc=css('--btc');
+ const ds=SIG.paths.map(o=>({label:o.lab,data:o.pts,borderColor:alpha(o.end>=100?red:blue,.5),borderWidth:2,pointRadius:2,pointBackgroundColor:alpha(o.end>=100?red:blue,.6),tension:.1}));
+ if(SIG.med.length>1)ds.push({label:'가운데 값',data:SIG.med,borderColor:ink,borderWidth:4,pointRadius:4,pointBackgroundColor:ink,tension:.25});
+ ds.push({label:'이번',data:SIG.now,borderColor:btc,borderWidth:5,pointRadius:6,pointBackgroundColor:btc,tension:0});
+ const ys=ds.flatMap(d=>d.data.map(p=>p.y));
+ const cfg={type:'line',data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',intersect:false},
+  plugins:{legend:{display:false},tooltip:{...TIP,callbacks:{title:it=>Math.round(it[0].parsed.x)+'일 뒤',label:c=>{const d=c.dataset.label,v=c.parsed.y-100;return' '+d+(d==='이번'||d==='가운데 값'?'':' 시작')+': '+(v>=0?'▲':'▼')+Math.abs(v).toFixed(0)+'%'}}},
+   zoom:{pan:{enabled:true,mode:'x',onPanComplete:({chart})=>{if(!chart.$yM)fitP(chart)}},zoom:{pinch:{enabled:true},wheel:{enabled:true,modifierKey:'ctrl'},mode:'xy',onZoomStart:({chart})=>{chart.$yM=true}}}},
+  scales:{x:{type:'linear',min:0,max:95,ticks:{color:css('--mute'),font:{size:13},stepSize:30,callback:v=>v+'일'},grid:{color:css('--line')},crossFmt:v=>Math.round(v)+'일 뒤'},
+   y:{min:Math.floor(Math.min(...ys)/10)*10-5,max:Math.ceil(Math.max(...ys)/10)*10+5,ticks:{color:css('--mute'),font:{size:13},callback:v=>v===100?'시작':(v>100?'+':'')+(v-100)+'%'},grid:{color:c=>c.tick.value===100?ink:css('--line'),lineWidth:c=>c.tick.value===100?2:1},crossFmt:v=>(v>=100?'+':'')+(v-100).toFixed(0)+'%'}}}};
+ const F=takeFmt(cfg);if(CH.cPath)CH.cPath.destroy();CH.cPath=new Chart($('cPath'),cfg);CH.cPath.$fit=fitP;CH.cPath.$fmt=F;
+}
+function fitP(c){c.update('none')}
 
 // ---- charts
 const halvPlugin={id:'halv',afterDatasetsDraw(c){const x=c.scales.x;if(!x)return;const g=c.ctx;g.save();g.setLineDash([5,5]);g.strokeStyle=css('--mute');g.lineWidth=1;g.fillStyle=css('--mute');g.font='13px "Noto Sans KR",sans-serif';HALV.forEach((h,i)=>{const px=x.getPixelForValue(Date.parse(h));if(px<x.left||px>x.right)return;g.beginPath();g.moveTo(px,c.chartArea.top);g.lineTo(px,c.chartArea.bottom);g.stroke();g.fillText((i+2)+(c.width<560?'차':'차 반감기'),px+4,c.chartArea.top+14)});g.restore()}};
@@ -951,15 +1009,15 @@ function rangeMin(){const n=Date.now();return{all:pts[0].t,'2017':Date.parse('20
 const xTick=function(v){const d=new Date(v),span=this.max-this.min;return span<7e10?String(d.getUTCFullYear()).slice(2)+'.'+(d.getUTCMonth()+1):d.getUTCFullYear()};
 const ttTitle=it=>{const d=new Date(it[0].parsed.x);return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일'};
 // 보이는 구간에 맞춰 세로축 다시 맞추기
-function fitY(c){const x=c.scales.x,lo=x.min,hi=x.max;for(const id of Object.keys(c.options.scales)){const s=c.options.scales[id];if(id==='x'||s.fixed)continue;const vals=[];c.data.datasets.forEach((d,di)=>{if((d.yAxisID||'y')!==id||d.noFit||!c.isDatasetVisible(di))return;d.data.forEach(p=>{if(p.x>=lo&&p.x<=hi)vals.push(p.y)})});if(!vals.length)continue;const a=Math.min(...vals),b=Math.max(...vals);
+function fitY(c){if(c.$yM){c.update('none');return}const x=c.scales.x,lo=x.min,hi=x.max;for(const id of Object.keys(c.options.scales)){const s=c.options.scales[id];if(id==='x'||s.fixed)continue;const vals=[];c.data.datasets.forEach((d,di)=>{if((d.yAxisID||'y')!==id||d.noFit||!c.isDatasetVisible(di))return;d.data.forEach(p=>{if(p.x>=lo&&p.x<=hi)vals.push(p.y)})});if(!vals.length)continue;const a=Math.min(...vals),b=Math.max(...vals);
  if(s.type==='logarithmic'){s.min=a*.85;s.max=b*1.15}else if(s.pct){s.min=Math.max(0,Math.floor(a-3));s.max=Math.min(100,Math.ceil(b+3))}else{s.min=0;s.max=b*1.1}}c.update('none')}
 function mk(id,cfg,lo){const o=cfg.options;const z=cfg.zoom!==false;
  o.responsive=true;o.maintainAspectRatio=false;o.animation=false;o.interaction={mode:'nearest',axis:'x',intersect:false};
- o.plugins=Object.assign({legend:{display:false}},o.plugins);o.plugins.tooltip=Object.assign({backgroundColor:'#0b0d0f',titleFont:{size:15},bodyFont:{size:15},padding:10},o.plugins.tooltip);
+ o.plugins=Object.assign({legend:{display:false}},o.plugins);o.plugins.tooltip=Object.assign({},TIP,o.plugins.tooltip);
  const mx=Date.now()+20*864e5;
- o.scales.x={type:'linear',min:Math.max(rangeMin(),lo),max:mx,ticks:{color:css('--mute'),font:{size:13},maxTicksLimit:6,callback:xTick},grid:{color:css('--line')}};
- o.plugins.zoom={limits:{x:{min:lo,max:mx,minRange:120*864e5}},pan:{enabled:true,mode:'x',onPanComplete:({chart})=>fitY(chart)},zoom:{pinch:{enabled:true},wheel:{enabled:true,modifierKey:'ctrl'},mode:'x',onZoomComplete:({chart})=>fitY(chart)}};
- if(CH[id])CH[id].destroy();CH[id]=new Chart($(id),cfg);fitY(CH[id]);
+ o.scales.x={type:'linear',min:Math.max(rangeMin(),lo),max:mx,ticks:{color:css('--mute'),font:{size:13},maxTicksLimit:6,callback:xTick},grid:{color:css('--line')},crossFmt:dFmt};
+ o.plugins.zoom={limits:{x:{min:lo,max:mx,minRange:120*864e5}},pan:{enabled:true,mode:'x',onPanComplete:({chart})=>fitY(chart)},zoom:{pinch:{enabled:true},wheel:{enabled:true,modifierKey:'ctrl'},mode:'xy',onZoomStart:({chart})=>{chart.$yM=true},onZoomComplete:({chart})=>fitY(chart)}};
+ const F=takeFmt(cfg);if(CH[id])CH[id].destroy();CH[id]=new Chart($(id),cfg);CH[id].$fmt=F;fitY(CH[id]);
 }
 function draw(){
  const ink=css('--ink'),line=css('--line'),btc=css('--btc'),red=css('--red'),blue=css('--blue');
@@ -984,8 +1042,8 @@ function draw(){
  for(const k in map)map[k].forEach(i=>ds[i].hidden=!ON[k]);
  mk('main',{type:'line',data:{datasets:ds},
   options:{scales:{
-   y:{type:'logarithmic',position:'left',display:'auto',ticks:{color:btc,font:{size:13},callback:v=>{const s=String(v)[0];return(s==='1'||s==='3'||s==='5')&&v>=10?'$'+(v>=1000?(v/1000)+'K':v):''}},grid:{color:line}},
-   y2:{position:'right',pct:true,display:'auto',ticks:{color:ink,font:{size:13},callback:v=>v+'%'},grid:{display:false}},
+   y:{type:'logarithmic',position:'left',display:'auto',crossFmt:v=>'$'+fmt(v),ticks:{color:btc,font:{size:13},callback:v=>niceLog(v)?'$'+kfmt(v):''},grid:{color:line}},
+   y2:{position:'right',pct:true,display:'auto',crossFmt:v=>v.toFixed(1)+'%',ticks:{color:ink,font:{size:13},callback:v=>v+'%'},grid:{display:false}},
    y3:{type:'logarithmic',display:false},y4:{type:'logarithmic',display:false},y5:{fixed:true,min:0,max:100,display:false}},
    plugins:{tooltip:{callbacks:{title:ttTitle,label:c=>tipLines(c)}}}},
   plugins:[shadePlugin,halvPlugin,lowLabelPlugin]},pts[0].t);
@@ -994,30 +1052,31 @@ function draw(){
   {type:'line',data:vp.map(p=>({x:p.t,y:p.vol})),borderColor:btc,borderWidth:3,pointRadius:0,yAxisID:'y',order:0},
   {type:'bar',data:vp.map(p=>({x:p.t,y:p.sw})),backgroundColor:alpha(ink,.55),barThickness:'flex',categoryPercentage:1,barPercentage:1,yAxisID:'y2',order:1}]},
   options:{scales:{
-   y:{position:'left',ticks:{color:btc,font:{size:13},callback:x=>Math.round(x)+'%'},grid:{color:line},title:{display:true,text:'변동성',color:btc}},
-   y2:{position:'right',ticks:{color:ink,font:{size:13},callback:x=>x.toFixed(1)+'%p'},grid:{display:false},title:{display:true,text:'도미넌스 흔들림',color:ink}}},
+   y:{position:'left',crossFmt:v=>v.toFixed(0)+'%',ticks:{color:btc,font:{size:13},callback:x=>Math.round(x)+'%'},grid:{color:line},title:{display:true,text:'변동성',color:btc}},
+   y2:{position:'right',crossFmt:v=>v.toFixed(2)+'%p',ticks:{color:ink,font:{size:13},callback:x=>x.toFixed(1)+'%p'},grid:{display:false},title:{display:true,text:'도미넌스 흔들림',color:ink}}},
    plugins:{tooltip:{callbacks:{title:ttTitle,label:c=>{const p=vp[c.dataIndex];return[' 변동성 '+p.vol.toFixed(0)+'%',' 도미넌스 평균 이동 '+p.sw.toFixed(2)+'%p']}}}}},
   plugins:[halvPlugin]},vp[0].t);
  const rc=pts.filter(p=>p.rc!=null);
  mk('corr',{type:'bar',data:{datasets:[{data:rc.map(p=>({x:p.t,y:p.rc})),backgroundColor:rc.map(p=>p.rc>=0?red:blue),barPercentage:1,categoryPercentage:1}]},
-  options:{scales:{y:{fixed:true,min:-1,max:1,ticks:{color:css('--mute'),font:{size:13},stepSize:.5},grid:{color:c=>c.tick.value===0?ink:line}}},
+  options:{scales:{y:{fixed:true,min:-1,max:1,crossFmt:v=>v.toFixed(2),ticks:{color:css('--mute'),font:{size:13},stepSize:.5},grid:{color:c=>c.tick.value===0?ink:line}}},
    plugins:{tooltip:{callbacks:{title:ttTitle,label:c=>' 상관계수 '+c.parsed.y.toFixed(2)}}}},
-  plugins:[halvPlugin]},rc[0].t); // 지표별 상세 차트
+  plugins:[halvPlugin]},rc[0].t); drawPath();
+ // 지표별 상세 차트
  mk('cEB',{type:'line',data:{datasets:[
   {data:EB.map(p=>({x:p.t,y:p.v})),borderColor:SER.eb.c,borderWidth:3,pointRadius:0,yAxisID:'y',tension:.2},
   {data:pts.map(p=>({x:p.t,y:p.dom})),borderColor:alpha(ink,.6),borderWidth:1.5,borderDash:[5,4],pointRadius:0,yAxisID:'y2',tension:.2}]},
-  options:{scales:{y:{type:'logarithmic',ticks:{color:SER.eb.c,font:{size:13},callback:v=>[0.002,0.005,0.01,0.02,0.05,0.1].some(n=>Math.abs(v-n)/n<1e-6)?v:''},grid:{color:line}},
-   y2:{position:'right',pct:true,ticks:{color:ink,font:{size:13},callback:v=>v+'%'},grid:{display:false}}},
+  options:{scales:{y:{type:'logarithmic',crossFmt:v=>v.toFixed(4),ticks:{color:SER.eb.c,font:{size:13},callback:v=>[0.002,0.005,0.01,0.02,0.05,0.1].some(n=>Math.abs(v-n)/n<1e-6)?v:''},grid:{color:line}},
+   y2:{position:'right',pct:true,crossFmt:v=>v.toFixed(1)+'%',ticks:{color:ink,font:{size:13},callback:v=>v+'%'},grid:{display:false}}},
    plugins:{tooltip:{callbacks:{title:ttTitle,label:c=>c.datasetIndex===0?' ETH/BTC '+c.parsed.y.toFixed(4):' 도미넌스 '+c.parsed.y.toFixed(1)+'%'}}}}},EB[0].t);
  mk('cT',{type:'line',data:{datasets:[
   {data:T2.map(p=>({x:p.t,y:p.v})),borderColor:SER.t2.c,borderWidth:3,pointRadius:0,tension:.2},
   {data:T3.map(p=>({x:p.t,y:p.v})),borderColor:SER.t3.c,borderWidth:2.5,borderDash:[6,4],pointRadius:0,tension:.2}]},
-  options:{scales:{y:{type:'logarithmic',ticks:{color:css('--mute'),font:{size:13},callback:v=>{const s=String(v)[0];return s==='1'||s==='3'?tril(v):''}},grid:{color:line}}},
+  options:{scales:{y:{type:'logarithmic',crossFmt:tril,ticks:{color:css('--mute'),font:{size:13},callback:v=>niceLog(v)?tril(v):''},grid:{color:line}}},
    plugins:{tooltip:{callbacks:{title:ttTitle,label:c=>(c.datasetIndex===0?' TOTAL2 ':' TOTAL3 ')+tril(c.parsed.y)}}}}},pts[0].t);
  mk('cFG',{data:{datasets:[
   {type:'bar',data:FG.map(p=>({x:p.t,y:p.v})),backgroundColor:FG.map(p=>p.v<=24?blue:p.v>=75?red:alpha(css('--mute'),.5)),barThickness:'flex',categoryPercentage:1,barPercentage:1,order:1},
   {type:'line',data:AS.map(p=>({x:p.t,y:p.v})),borderColor:SER.as.c,borderWidth:3,pointRadius:3,pointBackgroundColor:SER.as.c,tension:.2,order:0}]},
-  options:{scales:{y:{fixed:true,min:0,max:100,ticks:{color:css('--mute'),font:{size:13},stepSize:25},grid:{color:c=>c.tick.value===25||c.tick.value===75?alpha(ink,.5):line}}},
+  options:{scales:{y:{fixed:true,min:0,max:100,crossFmt:v=>String(Math.round(v)),ticks:{color:css('--mute'),font:{size:13},stepSize:25},grid:{color:c=>c.tick.value===25||c.tick.value===75?alpha(ink,.5):line}}},
    plugins:{tooltip:{callbacks:{title:ttTitle,label:c=>c.datasetIndex===0?' 공포·탐욕 '+c.parsed.y+' ('+fgName(c.parsed.y)+')':' 알트시즌 지수 '+c.parsed.y}}}}},FG[0].t);
 }
 // 저점 표시 옆에 도미넌스 숫자
@@ -1081,13 +1140,24 @@ function signal(){
  const all=[];for(let i=1;i<pts.length;i++){const s=stageAt(i);if(s)all.push({i,...s})}
  const cur=all[all.length-1],st=STG.find(s=>s.k===cur.k);
  const box=$('stNow');box.style.setProperty('--c',st.c);
- box.innerHTML=`<span class="sub">${pts[cur.i-1].d.slice(5).replace('-','/')} → ${pts[cur.i].d.slice(5).replace('-','/')} 구간</span><b>${st.n}</b><p>${st.d}</p>`;
+ box.innerHTML=`<span class="sub">${pts[cur.i-1].d.slice(5).replace('-','/')} → ${pts[cur.i].d.slice(5).replace('-','/')} 구간</span><b>${st.n}</b><p>${st.d}</p><p class="tip">${st.how}</p>`;
  const x=cur.x,sg=v=>(v>=0?'▲':'▼')+Math.abs(v).toFixed(1);
- $('stChk').innerHTML=[['비트코인 가격 변화',sg(x.pr)+'%',x.pr>=0],['도미넌스 변화',sg(x.dd)+'%p',x.dd>=0],['ETH/BTC 변화',sg(x.eb)+'%',x.eb>=0],['알트 시총(TOTAL2) 변화',sg(x.t2)+'%',x.t2>=0],['공포·탐욕',x.fg+' '+fgName(x.fg),null],['알트시즌 지수',x.as==null?'기록 없음':x.as,null]]
-  .map(([a,b,u])=>`<li><span>${a}</span><span class="${u==null?'':u?'up':'dn'}">${b}</span></li>`).join('');
- const rows=STG.map(s=>{const g=all.filter(a=>a.k===s.k&&a.i+3<pts.length).map(a=>(pts[a.i+3].p/pts[a.i].p-1)*100);const so=[...g].sort((p,q)=>p-q),avg=g.length?(g.length%2?so[(g.length-1)/2]:(so[g.length/2-1]+so[g.length/2])/2):0;const win=g.length?Math.round(g.filter(v=>v>0).length/g.length*100):0;return{s,n:g.length,avg,win}});
- const mx=Math.max(...rows.map(r=>Math.abs(r.avg)),1);
- $('stHist').innerHTML=rows.map(r=>{const w=Math.min(50,Math.abs(r.avg)/mx*50);return`<div class="r${r.s.k===cur.k?' cur':''}"><span style="color:${r.s.c}">${r.s.n}${r.s.k===cur.k?' ◀':''}</span><div class="bx"><i style="${r.avg>=0?'left:50%':'left:'+(50-w)+'%'};width:${w}%;background:${r.avg>=0?'var(--red)':'var(--blue)'}"></i></div><span class="${r.avg>=0?'up':'dn'}">${r.avg>=0?'▲':'▼'}${Math.abs(r.avg).toFixed(0)}%</span></div><div class="sub" style="margin:-4px 0 6px;font-size:13px">${r.n}번 · 오른 비율 ${r.win}%</div>`}).join('');
+ $('stChk').innerHTML=[['비트코인 가격','한 달 동안 변화',sg(x.pr)+'%',x.pr>=0],['도미넌스','코인 시장에서 비트코인 비중',sg(x.dd)+'%p',x.dd>=0],['ETH/BTC','오르면 이더리움이 비트코인보다 강함',sg(x.eb)+'%',x.eb>=0],['알트 시총','비트코인을 뺀 코인 전체 크기',sg(x.t2)+'%',x.t2>=0],['공포·탐욕','사람들 마음 온도 (0 공포 ~ 100 탐욕)',x.fg+' '+fgName(x.fg),null],['알트시즌 지수','75 넘으면 알트코인 장세',x.as==null?'기록 없음':x.as,null]]
+  .map(([a,e,b,u])=>`<li><span>${a}<small>${e}</small></span><span class="${u==null?'':u?'up':'dn'}">${b}</span></li>`).join('');
+ // 같은 신호의 과거 사례: 시작=100으로 맞춘 30·60·90일 뒤 가격
+ const lab=d=>d.slice(0,4)+'년 '+(+d.slice(5,7))+'월';
+ const past=all.filter(a=>a.k===cur.k&&a.i!==cur.i&&a.i+1<pts.length);
+ const paths=past.map(a=>{const P=[];for(let j=0;j<=3&&a.i+j<pts.length;j++)P.push({x:(pts[a.i+j].t-pts[a.i].t)/864e5,y:pts[a.i+j].p/pts[a.i].p*100});return{lab:lab(pts[a.i].d),pts:P,end:P[P.length-1].y,full:P.length===4}});
+ const med=[{x:0,y:100}];for(let j=1;j<=3;j++){const v=paths.filter(p=>p.pts[j]).map(p=>p.pts[j].y).sort((a,b)=>a-b);if(v.length)med.push({x:j*30,y:v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2})}
+ const lp=live.price??SNAP.price,t0=pts[cur.i].t,tn=live.price?Date.now():Date.parse(SNAP.date);
+ SIG={paths,med,now:[{x:0,y:100},{x:Math.max(1,(tn-t0)/864e5),y:lp/pts[cur.i].p*100}]};
+ const full=paths.filter(p=>p.full),up=full.filter(p=>p.end>100).length,dn=full.length-up;
+ const best=full.reduce((a,b)=>b.end>a.end?b:a,full[0]),worst=full.reduce((a,b)=>b.end<a.end?b:a,full[0]);
+ const mv=med[3]?med[3].y-100:null;
+ $('pathSum').innerHTML=full.length?`과거 ${full.length}번 가운데 <b class="up">90일 뒤 오른 때 ${up}번</b>, <b class="dn">내린 때 ${dn}번</b>이었습니다. 가장 좋았던 때는 ${best.lab}(${best.end>=100?'+':''}${(best.end-100).toFixed(0)}%), 가장 나빴던 때는 ${worst.lab}(${(worst.end-100).toFixed(0)}%)이고, 가운데 값은 ${mv>=0?'+':''}${mv.toFixed(0)}%입니다. ${up<dn?'즉 이 신호 뒤에는 <b>오른 때보다 더 떨어진 때가 많았습니다.</b>':'즉 이 신호 뒤에는 <b>오른 때가 더 많았습니다.</b>'}`:'과거에 같은 신호가 나온 적이 아직 없습니다.';
+ // 단계별 오른 횟수·내린 횟수
+ $('stCnt').innerHTML=STG.map(s=>{const g=all.filter(a=>a.k===s.k&&a.i+3<pts.length).map(a=>pts[a.i+3].p/pts[a.i].p);const u=g.filter(v=>v>1).length,d=g.length-u;
+  return`<div class="cr${s.k===cur.k?' cur':''}"><div class="cn"><b style="color:${s.c}">${s.n}${s.k===cur.k?' ← 지금':''}</b><small>${s.e}</small></div><div class="cb"><i class="u" style="width:${g.length?u/g.length*100:0}%">${u?u+'번 오름':''}</i><i class="d" style="width:${g.length?d/g.length*100:0}%">${d?d+'번 내림':''}</i></div></div>`}).join('');
 }
 // ---- 지표별 요약 숫자
 function indStats(){
@@ -1128,7 +1198,10 @@ try{const r=localStorage.getItem('btcdomRange');if(r){range=r;for(const x of $('
 chips();kpis();quads();gauges();peakLow();signal();indStats();
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;ON[k]=!ON[k];b.setAttribute('aria-pressed',ON[k]);try{localStorage.setItem('btcdomOn',JSON.stringify(ON))}catch(e){}if(window.Chart)draw()});
 $('nPts').textContent=pts.length;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const c=CH[b.dataset.z];if(!c)return;if(b.dataset.a==='reset'){c.resetZoom('none');fitY(c)}else{c.zoom(b.dataset.a==='in'?1.6:0.625,'none');fitY(c)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const c=CH[b.dataset.z];if(!c)return;const A=b.dataset.a,fit=()=>c.$fit?c.$fit(c):fitY(c);
+ if(A==='reset'){c.$yM=false;c.resetZoom('none');if(c.$fit)c.$fit(c);else fitY(c);return}
+ if(A==='xin'||A==='xout'){c.zoom({x:A==='xin'?1.6:0.625},'none');fit();return}
+ c.$yM=true;if(A==='yin'||A==='yout')c.zoom({y:A==='yin'?1.5:1/1.5},'none');else c.pan({y:(A==='up'?1:-1)*c.chartArea.height*0.25},undefined,'none');c.update('none')});
 if(window.Chart){Chart.defaults.font.family='"Noto Sans KR",sans-serif';draw()}
 const redraw=()=>{gauges();if(window.Chart)draw()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
